@@ -1,7 +1,3 @@
-# ShapeFinder
-
-<img align="right" src="icons/icon.png" width="96" height="96" alt="ShapeFinder logo">
-
 # **PURPOSE**
 
 #### this project is made to recognize whether you draw
