@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw, ImageTk
 from shape_model import SHAPES, load_model, predict_percentages
 
 
+APP_NAME = "ShapeFinder"
 LIVE_GUESS_INTERVAL_MS = 50
 
 
@@ -128,14 +129,22 @@ def create_guess_panel(window: tk.Tk) -> tuple[tk.Frame, dict[str, tk.Label]]:
 
 
 def main() -> None:
-    window = tk.Tk()
+    window = tk.Tk(className=APP_NAME)
     window.withdraw()
-    window.title("shape-finder")
+    window.tk.call("tk", "appname", APP_NAME)
+    window.title(APP_NAME)
+    window.iconname(APP_NAME)
     window.configure(background="#e8e8e8")
 
     project_dir = Path(__file__).resolve().parent
-    icon = tk.PhotoImage(master=window, file=str(project_dir/ "icons" / "icon.png"))
-    window.iconphoto(True, icon)
+    with Image.open(project_dir / "icons" / "icon.png") as logo:
+        window_icon = ImageTk.PhotoImage(
+            logo.resize((256, 256), Image.Resampling.LANCZOS), master=window
+        )
+        title_icon = ImageTk.PhotoImage(
+            logo.resize((32, 32), Image.Resampling.LANCZOS), master=window
+        )
+    window.iconphoto(True, window_icon, title_icon)
 
     screen_width = window.winfo_screenwidth()
     screen_height = window.winfo_screenheight()
@@ -149,11 +158,13 @@ def main() -> None:
 
     title = tk.Label(
         window,
-        text="find your shape!",
+        text=APP_NAME,
+        image=title_icon,
+        compound="left",
         background=window["background"],
         foreground="#242b33",
         font=("Segoe UI", 20, "bold"),
-        padx=0,
+        padx=6,
         pady=0,
     )
     guess_panel, guess_values = create_guess_panel(window)

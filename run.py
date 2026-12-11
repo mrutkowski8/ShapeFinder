@@ -10,13 +10,13 @@ PROJECT_DIR = Path(__file__).resolve().parent
 
 def main() -> int:
     if sys.version_info < (3, 10):
-        sys.exit("shape-finder requires Python 3.10 or later")
+        sys.exit("ShapeFinder requires Python 3.10 or later")
 
     if sys.prefix == sys.base_prefix:
         environment = PROJECT_DIR / ".venv"
         python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
         if not python.is_file() or not (environment / "pyvenv.cfg").is_file():
-            print("creating .venv for shape-finder", flush=True)
+            print("creating .venv for ShapeFinder", flush=True)
             subprocess.run(
                 [sys.executable, "-m", "venv", "--system-site-packages", environment],
                 check=True,
@@ -30,7 +30,7 @@ def main() -> int:
 
     if find_spec("pip") is None:
         subprocess.run([sys.executable, "-m", "ensurepip"], check=True)
-    print("preparing PyTorch and Pillow for the drawing window", flush=True)
+    print("preparing PyTorch and Pillow for ShapeFinder", flush=True)
     subprocess.run(
         [
             sys.executable, "-m", "pip", "--disable-pip-version-check",
